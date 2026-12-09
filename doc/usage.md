@@ -35,8 +35,8 @@ proof needs a profile for your server. That's a small TOML file that
 explains how to start the server and provides a few snippets of code in
 its language. The [profiles](../profiles) folder has profiles for nREPL
 itself, Babashka, nbb, Basilisp, ClojureCLR, jank, let-go, dialtone
-(Erlang) and repartee (Elixir), and it's a good idea to start from the
-one that's closest to your server. If you're working on a Clojure
+(Erlang), repartee (Elixir) and neotop (OCaml), and it's a good idea to
+start from the one that's closest to your server. If you're working on a Clojure
 dialect you can probably use `clojure.toml` almost as is, otherwise
 `dialtone.toml` is a better starting point.
 
@@ -402,7 +402,8 @@ gets in the compatibility matrix, and the same goes for the other
 servers. There are a couple of exceptions. No scenario covers
 `eval.no-code`, as clients always send some code, and the code is still
 Clojure, even with `-like dialtone`. So the checks the profiles of
-dialtone and repartee skip for their languages (e.g. `eval.ns`) pass.
+dialtone, repartee and neotop skip for their languages (e.g. `eval.ns`)
+pass.
 The completions and lookups of `proof serve` are always nREPL's
 (`completions` and `lookup`), whatever server it acts like, and it
 doesn't hang or crash where other servers do (see the `robust.*`

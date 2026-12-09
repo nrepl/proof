@@ -168,6 +168,7 @@ func TestPresetsGetTheColumnsOfTheirServers(t *testing.T) {
 			"load-file.error": F}),
 		"dialtone": checktest.Merged(noJava, noLanguage),
 		"repartee": checktest.Merged(noJava, noLanguage),
+		"neotop":   checktest.Merged(noJava, noLanguage),
 	}
 	for name, want := range columns {
 		t.Run(name, func(t *testing.T) {

@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [clojure, babashka, nbb, clojure-clr, basilisp, jank, let-go, dialtone, repartee]
+        profile: [clojure, babashka, nbb, clojure-clr, basilisp, jank, let-go, dialtone, repartee, neotop]
     steps:
       # The reports say which version of proof made them. Go 1.24 and newer
       # work it out from the tags and the commit, like for go install.
@@ -109,6 +109,22 @@ jobs:
           (cd nrepl-beam/repartee && mix deps.get && mix compile)
           echo "$PWD/nrepl-beam/repartee/bin" >> "$GITHUB_PATH"
 
+      - if: matrix.profile == 'neotop'
+        uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: '5.4'
+      - if: matrix.profile == 'neotop'
+        uses: actions/checkout@v7
+        with:
+          repository: bbatsov/neotop
+          path: neotop
+      - if: matrix.profile == 'neotop'
+        run: |
+          # The server is bytecode, so it needs opam's ocamlrun at run time.
+          (cd neotop && opam install . --deps-only --yes && opam exec -- dune build @install)
+          echo "$PWD/neotop/_build/install/default/bin" >> "$GITHUB_PATH"
+          opam var bin >> "$GITHUB_PATH"
+
       - name: Run proof
         run: |
           set +e
@@ -143,7 +159,7 @@ jobs:
         run: |
           # The reference implementation goes first.
           reports=()
-          for p in clojure babashka nbb clojure-clr basilisp jank let-go dialtone repartee; do
+          for p in clojure babashka nbb clojure-clr basilisp jank let-go dialtone repartee neotop; do
             [ -f "reports/report-$p.json" ] && reports+=("reports/report-$p.json")
           done
           bin/proof matrix "${reports[@]}" > matrix.md
