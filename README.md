@@ -47,9 +47,9 @@ value = "3"
 ```
 
 The [profiles](profiles) folder has complete profiles for nREPL itself,
-Babashka, nbb, Basilisp, ClojureCLR, jank, let-go, dialtone (Erlang) and
-repartee (Elixir), which you can use as a starting point. They come with
-proof as well, so `proof run babashka` will check Babashka (provided you
+Babashka, nbb, Basilisp, ClojureCLR, jank, let-go, dialtone (Erlang),
+repartee (Elixir) and neotop (OCaml), which you can use as a starting
+point. They come with proof as well, so `proof run babashka` will check Babashka (provided you
 have it installed). The [compatibility matrix](https://nrepl.github.io/proof/)
 shows how all of them do, and it's updated every day.
 

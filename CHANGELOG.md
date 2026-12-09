@@ -2,6 +2,10 @@
 
 ## main (unreleased)
 
+### Features
+
+- [#26](https://github.com/nrepl/proof/pull/26): A profile for [neotop](https://github.com/bbatsov/neotop), an OCaml toplevel behind an nREPL server, and a column for it in the compatibility matrix. `proof serve -like neotop` acts like nREPL.
+
 ## 0.3.0 (2026-11-25)
 
 ### Features

@@ -139,7 +139,7 @@ type Preset struct {
 }
 
 // servers are the profiles of the servers with scenarios.
-var servers = []string{"clojure", "babashka", "nbb", "clojure-clr", "basilisp", "jank", "let-go", "dialtone", "repartee"}
+var servers = []string{"clojure", "babashka", "nbb", "clojure-clr", "basilisp", "jank", "let-go", "dialtone", "repartee", "neotop"}
 
 // Presets lists every server proof serve can behave like.
 func Presets() []Preset {
