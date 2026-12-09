@@ -1,0 +1,57 @@
+# neotop, an OCaml toplevel behind an nREPL server. Expects neotop-server
+# on PATH. The init file stays out of it, so the run doesn't depend on
+# what's in ~/.ocamlinit.
+name = "neotop"
+homepage = "https://github.com/bbatsov/neotop"
+
+[launch]
+command = ["neotop-server", "--no-port-file", "-noinit"]
+port-pattern = 'nREPL server started on port (\d+)'
+
+# A value is what the toplevel prints for a phrase, type and all.
+[snippets.value]
+code = "1 + 2;;"
+value = "- : int = 3"
+
+[snippets.stdout]
+code = 'print_string "proof";;'
+out = "proof"
+
+[snippets.stderr]
+code = 'prerr_string "proof";;'
+err = "proof"
+
+[snippets.throw]
+code = 'failwith "proof";;'
+
+[snippets.define]
+code = "let proof_answer = 42;;"
+use = "proof_answer;;"
+value = "- : int = 42"
+
+# There's no session-state snippet: the sessions of a server share one
+# toplevel, and nothing in it belongs to a session.
+
+[snippets.multiple]
+code = "1;; 2;;"
+values = ["- : int = 1", "- : int = 2"]
+
+# The end of input is an exception, which the snippet turns into a value.
+[snippets.read-line]
+code = 'try read_line () with End_of_file -> "eof";;'
+value = '- : string = "proof"'
+eof = '- : string = "eof"'
+
+# Prints something and then runs until it's interrupted.
+[snippets.sleep]
+code = 'print_string "proof"; flush stdout; Unix.sleep 60;;'
+out = "proof"
+
+# A prefix, and something it completes to.
+[snippets.completion]
+code = "List.ma"
+value = "List.map"
+
+# A function to look up.
+[snippets.lookup]
+code = "List.map"
